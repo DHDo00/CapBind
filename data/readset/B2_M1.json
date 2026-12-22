@@ -1,0 +1,42 @@
+{
+  "unit": "D2",
+  "method": "M1",
+  "task": {
+    "fact": "sender appop lookup result compared with declared allowed mode",
+    "stage": "BroadcastSkipPolicy.shouldSkipMessage manifest-receiver admission",
+    "decision": "guard local receives the platform appop lookup result; the comparison with the declared allowed mode controls an early-return appop denial",
+    "boundary_selector": "early_return_guard",
+    "guard": {
+      "shape": "local_compare",
+      "entry_method": {
+        "file": "S01",
+        "method_name": "shouldSkipMessage",
+        "parameter_count": 3
+      },
+      "call_names": [
+        "checkOpNoThrow",
+        "noteOpNoThrow"
+      ],
+      "declared_operand": "AppOpsManager.MODE_ALLOWED",
+      "fact_side": "call_result"
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "snapshot": "BroadcastSkipPolicy-cd1eb80720d3.java.txt"
+    },
+    {
+      "id": "S02",
+      "snapshot": "BroadcastOptions-f8ef4481c509.java.txt"
+    },
+    {
+      "id": "S03",
+      "snapshot": "CompatChanges-2230aaea3fa8.java.txt"
+    },
+    {
+      "id": "S04",
+      "snapshot": "Lab-0eba16605656.java.txt"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+// CapBind lab fixture. Archived analysis input only.
+package org.capbind.bcast;
+
+import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ComponentName;
+import android.os.Bundle;
+import android.os.Process;
+import android.os.SystemClock;
+import android.util.Log;
+import android.widget.TextView;
+import org.json.JSONObject;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+
+public final class Lab {
+    static final String PERM="org.capbind.bcast.permission.RECEIVE";
+    static PendingIntent token;
+    static String tokenNonce;
+    static JSONObject event(String kind, String nonce, Object... fields) {
+        JSONObject j=new JSONObject();
+        try {
+            j.put("schema","CBAPP1");j.put("kind",kind);j.put("nonce",nonce);
+            j.put("uid",Process.myUid());j.put("pid",Process.myPid());
+            j.put("mono_ns",SystemClock.elapsedRealtimeNanos());
+            for(int n=0;n<fields.length;n+=2)j.put((String)fields[n],fields[n+1]);
+        } catch(Exception e) { throw new RuntimeException(e); }
+        Log.i("CapBindApp",j.toString());return j;
+    }
+    public static final class Host extends Activity {
+        public void onCreate(Bundle b) {
+            super.onCreate(b);TextView t=new TextView(this);t.setText("CapBind broadcast laboratory");
+            setContentView(t);event("HOST",getPackageName());
+        }
+    }
+    public static final class Create extends BroadcastReceiver {
+        public void onReceive(Context c,Intent cmd) {
+            String n=cmd.getStringExtra("nonce");
+            Intent base=new Intent("org.capbind.bcast.PROBE."+n);
+            base.setComponent(new ComponentName("org.capbind.bcast.receiver","org.capbind.bcast.Lab$Target"));
+            PendingIntent p=PendingIntent.getBroadcast(c,1,base,PendingIntent.FLAG_IMMUTABLE);
+            event("CREATE",n,"action",base.getAction(),"creator_uid",p.getCreatorUid());
+            Intent transfer=new Intent().setComponent(new ComponentName("org.capbind.bcast.sender","org.capbind.bcast.Lab$Token"));
+            transfer.putExtra("pi",p);transfer.putExtra("nonce",n);c.sendBroadcast(transfer);
+        }
+    }
+    public static final class Token extends BroadcastReceiver {
+        public void onReceive(Context c,Intent i) {
+            token=i.getParcelableExtra("pi");tokenNonce=i.getStringExtra("nonce");
+            event("TOKEN",tokenNonce,"creator_uid",token.getCreatorUid(),"creator_package",token.getCreatorPackage());
+        }
+    }
+    public static final class Fire extends BroadcastReceiver {
+        public void onReceive(Context c,Intent i) {
+            final String n=i.getStringExtra("nonce");
+            if(token==null || !n.equals(tokenNonce)) {event("HARNESS_ERROR",n,"reason","token mismatch");return;}
+            String required=i.getBooleanExtra("required",false)?PERM:null;
+            Bundle opts=null;
+            boolean compat=false;
+            if(i.getBooleanExtra("range",false)) {
+                opts=new Bundle();
+                opts.putInt("android:broadcast.minManifestReceiverApiLevel",36);
+                opts.putInt("android:broadcast.maxManifestReceiverApiLevel",36);
+            } else if(i.getBooleanExtra("compat",false)) {
+                compat=true;
+                opts=new Bundle();
+                opts.putLong("android:broadcast.requireCompatChangeId",175408749L);
+                opts.putInt("android:broadcast.flags",0);
+            }
+            event("SEND_BEGIN",n,"creator_uid",token.getCreatorUid(),
+                    "required",required==null?JSONObject.NULL:required,"range",!compat&&opts!=null,
+                    "compat",compat,"compat_change_id",compat?175408749L:JSONObject.NULL);
+            try {
+                token.send(c,0,null,(p,resultIntent,resultCode,resultData,resultExtras)->
+                    event("ON_FINISHED",n,"code",resultCode,"action",resultIntent.getAction()),
+                    null,required,opts);
+                event("SEND_RETURN",n);
+            } catch(Exception e) { event("SEND_EXCEPTION",n,"exception",e.toString()); }
+        }
+    }
+    public static final class State extends BroadcastReceiver {
+        public void onReceive(Context c,Intent i) {
+            event("STATE",i.getStringExtra("nonce"),"target_sdk",c.getApplicationInfo().targetSdkVersion,
+                "permission",c.checkSelfPermission(PERM));
+        }
+    }
+    public static final class Target extends BroadcastReceiver {
+        public void onReceive(Context c,Intent i) {
+            String n=i.getAction().substring("org.capbind.bcast.PROBE.".length());
+            JSONObject j=event("RECEIPT",n,"action",i.getAction(),
+                "target_sdk",c.getApplicationInfo().targetSdkVersion,
+                "permission",c.checkSelfPermission(PERM));
+            try(FileOutputStream f=c.openFileOutput("receipts.jsonl",Context.MODE_APPEND)) {
+                f.write((j.toString()+"\n").getBytes(StandardCharsets.UTF_8));f.getFD().sync();
+            } catch(Exception e) {event("RECEIPT_WRITE_ERROR",n,"error",e.toString());}
+        }
+    }
+}

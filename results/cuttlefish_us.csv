@@ -1,0 +1,16 @@
+endpoint,mode,mean_us,median_us,p95_us,p99_us
+create,enabled,305.157,248.617,585.602,845.136
+create,stock,157.372,130.119,240.993,486.072
+create,disabled,164.371,139.838,242.746,510.948
+send,enabled,602.374,511.224,1149.431,2035.860
+send,stock,417.294,357.957,847.464,1304.503
+send,disabled,433.312,371.307,878.067,1446.672
+BAL_validation_sdk34,enabled,1204.597,1025.444,2338.736,3145.478
+BAL_validation_sdk34,stock,903.695,783.300,1710.120,2443.270
+BAL_validation_sdk34,disabled,954.421,838.578,1813.236,2595.820
+BAL_validation_sdk35,enabled,842.579,809.594,1421.634,1938.070
+BAL_validation_sdk35,stock,575.001,531.747,921.055,1649.626
+BAL_validation_sdk35,disabled,578.622,534.367,941.066,1596.895
+fillInMerge,enabled,851.670,746.826,1618.371,2735.479
+fillInMerge,stock,447.750,385.423,891.874,1407.147
+fillInMerge,disabled,458.759,388.914,915.355,1468.725

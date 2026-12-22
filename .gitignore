@@ -1,0 +1,30 @@
+# Local runtime and editor output
+__pycache__/
+*.py[cod]
+*.class
+.venv/
+.idea/
+.vscode/
+.DS_Store
+/build/
+/out/
+/replay-output/
+/local-review/
+
+# Local submissions, device records and signing material
+*.log
+*.pdf
+*.tex
+*.zip
+*.apk
+*.aab
+*.jar
+*.dex
+*.img
+*.p12
+*.pem
+*.key
+*.keystore
+*.jks
+.env
+.env.*

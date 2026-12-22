@@ -1,0 +1,28 @@
+{
+  "method": "M1",
+  "sources": [
+    {
+      "id": "S01",
+      "snapshot": "PendingIntentRecord-8957191f5199.java.txt"
+    },
+    {
+      "id": "S02",
+      "snapshot": "Intent-ee0a4c02cde0.java.txt"
+    },
+    {
+      "id": "S03",
+      "snapshot": "PendingIntentController-31cbb20e8437.java.txt"
+    },
+    {
+      "id": "S04",
+      "snapshot": "CapBindAudit-d44aa33845a2.java.txt"
+    }
+  ],
+  "task": {
+    "boundary_selector": "action_update",
+    "decision": "d:fillInMerge",
+    "fact": "creator retained FILL_IN_ACTION bit at Intent.fillIn",
+    "stage": "Invoke / effective merge point"
+  },
+  "unit": "U01"
+}

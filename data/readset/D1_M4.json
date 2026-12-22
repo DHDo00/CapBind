@@ -1,0 +1,41 @@
+{
+  "unit": "D1",
+  "method": "M4",
+  "task": {
+    "fact": "decision depends on undeclared external call",
+    "stage": "BroadcastSkipPolicy.shouldSkipMessage manifest-receiver admission",
+    "decision": "guard local receives the platform appop lookup result; the comparison with the declared allowed mode controls an early-return appop denial",
+    "boundary_selector": "early_return_guard",
+    "guard": {
+      "shape": "local_compare",
+      "entry_method": {
+        "file": "S01",
+        "method_name": "shouldSkipMessage",
+        "parameter_count": 3
+      },
+      "call_names": [
+        "unknownExternalCall"
+      ],
+      "declared_operand": "AppOpsManager.MODE_ALLOWED",
+      "fact_side": "call_result"
+    }
+  },
+  "sources": {
+    "copy_from": "B2_M4"
+  },
+  "correspondence": {
+    "copy_from": "B2_M4"
+  },
+  "contract": {
+    "copy_from": "B2_M4"
+  },
+  "declaration": {
+    "copy_from": "B2_M4"
+  },
+  "runs": {
+    "copy_from": "B2_M4"
+  },
+  "executions": {
+    "copy_from": "B2_M4"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "unit": "U02",
+  "method": "M4",
+  "task": {
+    "fact": "submitted flagsValues FLAG_RECEIVER_FOREGROUND bit",
+    "stage": "sendInner immutable flag gate",
+    "decision": "d:flagCompose immutable bypass",
+    "boundary_selector": "immutability_guard"
+  },
+  "contract": [
+    "SEND",
+    "ADMISSION_PRE",
+    "ADMISSION_PASS",
+    "FLAG_GATE_PRE",
+    "FLAG_SKIP_POST",
+    "HANDOFF"
+  ],
+  "correspondence": {
+    "status": "FILE_SCOPE_LINKED",
+    "source_hashes": {
+      "S01": "3f5273c85c4967e8e200c4a0b55b93d5cc18e904415c0518cb26668ce5978ece",
+      "S02": "73201e3522264b0dad4fb9ebc2a095dacdfa74d6d197f10002a83ad7f425d41a",
+      "S03": "da80ce1f41e49bb2475ccba969a85c33e58acf675c8e308267b12e36d5749f0d",
+      "S04": "6255187273f1272c9943a6c0c40e1614f8b01a3ff543d7a13a34bcb7efee83f9"
+    },
+    "grade": "LOCAL_FILE_BUILD_JAR_AND_TWO_BOOT_HASH_CHAIN_FULL_REVISION_UNKNOWN",
+    "artifact_sha256": "9ceea8a998556df608dd66a27351d2d0cee4823dc5bac0479c076e00d24bae5b"
+  }
+}

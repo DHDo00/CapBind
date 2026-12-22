@@ -1,0 +1,7 @@
+android,unit,case,verdict,boots,accepted,controls,differential,local_changed,local_unchanged,external_changed,external_unchanged
+15,U01,A15B,B,2,80,0,40,40,0,40,0
+15,U02,A15O,O,2,80,0,40,0,40,0,40
+16,U01,U01_full,B,2,96,24,24,24,0,24,0
+16,U02,U02_full,O,2,80,0,40,0,40,0,40
+17,U01,A17B,B,2,80,0,40,40,0,40,0
+17,U02,A17O,O,2,80,0,40,0,40,0,40

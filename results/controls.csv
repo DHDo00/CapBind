@@ -1,0 +1,5 @@
+source_id,actual,expected_chains,accepted_chains
+U01-B1,ACCEPT,48,48
+U01-B2,ACCEPT,48,48
+U02-B1,ACCEPT,40,40
+U02-B2,ACCEPT,40,40

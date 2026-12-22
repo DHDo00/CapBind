@@ -1,0 +1,36 @@
+{
+  "method": "M1",
+  "sources": [
+    {
+      "id": "S01",
+      "snapshot": "PendingIntentController-165b268973d0.java.txt"
+    },
+    {
+      "id": "S02",
+      "snapshot": "PendingIntent-fcadc2ef6063.java.txt"
+    }
+  ],
+  "task": {
+    "boundary_selector": "record_update",
+    "decision": "if (updateCurrent) mutate existing record requestIntent.replaceExtras plus allIntents and allResolvedTypes reassignment",
+    "fact": "creator submitted FLAG_UPDATE_CURRENT bit at existing-record mutation",
+    "stage": "PendingIntentController.getIntentSender creation admission for an existing token",
+    "update": {
+      "bit_expression": "flags & PendingIntent.FLAG_UPDATE_CURRENT",
+      "entry_method": {
+        "file": "S01",
+        "method_name": "getIntentSender",
+        "parameter_count": 12
+      },
+      "flag_symbol": "updateCurrent",
+      "mutation_calls": [
+        "replaceExtras"
+      ],
+      "record_fields": [
+        "allIntents",
+        "allResolvedTypes"
+      ]
+    }
+  },
+  "unit": "B3"
+}

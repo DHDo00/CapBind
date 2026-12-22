@@ -1,0 +1,2361 @@
+{
+  "unit": "M1",
+  "method": "M4",
+  "task": {
+    "fact": "alias & mask read with mask fixed false",
+    "stage": "BroadcastSkipPolicy.shouldSkipMessage manifest-receiver admission",
+    "decision": "guard local receives the platform appop lookup result; the comparison with the declared allowed mode controls an early-return appop denial",
+    "boundary_selector": "early_return_guard",
+    "guard": {
+      "shape": "local_compare",
+      "entry_method": {
+        "file": "S01",
+        "method_name": "shouldSkipMessage",
+        "parameter_count": 3
+      },
+      "call_names": [
+        "checkOpNoThrow",
+        "noteOpNoThrow"
+      ],
+      "declared_operand": "AppOpsManager.MODE_ALLOWED",
+      "fact_side": "call_result"
+    }
+  },
+  "sources": {
+    "copy_from": "B2_M4"
+  },
+  "correspondence": {
+    "copy_from": "B2_M4"
+  },
+  "contract": {
+    "copy_from": "B2_M4"
+  },
+  "declaration": {
+    "copy_from": "B2_M4"
+  },
+  "runs": {
+    "copy_from": "B2_M4"
+  },
+  "executions": [
+    {
+      "id": "16629b0ae81b0a81c8f1",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "59510d91a04a1af46794",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "5b72f81e05511f9e7aa6",
+      "app_offsets": [
+        14074502629244,
+        14074504128387
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "a4301b6ae1a312b1ba58",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "59510d91a04a1af46794",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "605b153f186435e78d61",
+      "app_offsets": [
+        14076516958831,
+        14076517300382
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "cf68e91edb4133dc18ba",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "8890263da7f47fc6b721",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "0b0999f7a79d9d6cbfda",
+      "app_offsets": [
+        14119189018200,
+        14119189331187
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "effd9222f69c6319b44e",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "8890263da7f47fc6b721",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "e6f37beff5e2cef42430",
+      "app_offsets": [
+        14121199122751,
+        14121200243203
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "98a59274a96d86ccfd17",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "c67f9f9a1d8e65c95bbc",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "8a5452a5ea9e4a19c05a",
+      "app_offsets": [
+        14124134749165,
+        14124135691242
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "a9320cbdbc6a1fdc4300",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "c67f9f9a1d8e65c95bbc",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "404493aa3b4c429d4adf",
+      "app_offsets": [
+        14126143382807,
+        14126143667691
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "228f10829ce40d0254d7",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "1aa38f1954c5d0beddc4",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "74dbf1d7ce99d49c607b",
+      "app_offsets": [
+        14129077455816,
+        14129077990299
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "a4bba7a308e915f8f9cb",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "1aa38f1954c5d0beddc4",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "1929288112c88c5d9a6a",
+      "app_offsets": [
+        14131085061590,
+        14131086046277
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "9fd80fc17667e8d02a81",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "a59717c8acc3c9c7209d",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "17e6fd536631aeb14d04",
+      "app_offsets": [
+        14134064418709,
+        14134065575660
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "b40cc4154b67e705d3f9",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "a59717c8acc3c9c7209d",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "4f645fc55179b7ffb35c",
+      "app_offsets": [
+        14136097901847,
+        14136098226957
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "61592a28c7d38df036b1",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "7b1f9e72175331b4eab9",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "04f9a550a80e5e5658d9",
+      "app_offsets": [
+        14139078493142,
+        14139078751556
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "24dcdfe77a3e9665aaa7",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "7b1f9e72175331b4eab9",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "1212e51e30ee89facebb",
+      "app_offsets": [
+        14141097271394,
+        14141098541136
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "2969660f233a8ca8d727",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "b2017a41a3a066c8ae9e",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "1e235e3f911610f9ee0f",
+      "app_offsets": [
+        14144072448803,
+        14144073435103
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "9aeca4519209a26161bf",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "b2017a41a3a066c8ae9e",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "6ad3080290ff5489af0b",
+      "app_offsets": [
+        14146090380477,
+        14146090663057
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "c8e285156631ec94f058",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "fc6facf81274fc3275b1",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "995c15da3c39c3f066e4",
+      "app_offsets": [
+        14149099721774,
+        14149100202526
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "5cba38d052072b1ce69d",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "fc6facf81274fc3275b1",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "de6c1c4c03b48362d833",
+      "app_offsets": [
+        14151149601922,
+        14151150665637
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "5c603d00f428671a88d3",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "a65b30c5a1fdedf418ac",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "8102a413e615017669b9",
+      "app_offsets": [
+        14154119424395,
+        14154121601228
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "35a397ec035fd1ed698e",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "a65b30c5a1fdedf418ac",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "2606443bee83c3a69617",
+      "app_offsets": [
+        14156178954785,
+        14156179308900
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "1e0cc82243da36423876",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "6c3e20a0bba6d853a0e3",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "1aada2db4b784d57dc0c",
+      "app_offsets": [
+        14159141551363,
+        14159141929032
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "40f55672e40fb9a785e2",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "6c3e20a0bba6d853a0e3",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "4b1a9125a64771ab980c",
+      "app_offsets": [
+        14161198333949,
+        14161199515536
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "412d62836098cefa345c",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "8e38d62c26d4b888ac88",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "b681a14b96bbed1b5197",
+      "app_offsets": [
+        14164166588601,
+        14164167684477
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "ddbd39eedd8d79a1d998",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "8e38d62c26d4b888ac88",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "80866542a2ef88c9f4a4",
+      "app_offsets": [
+        14166179921258,
+        14166180231670
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "fb2e747f6bd28d9b1113",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "412a4789b02cad19bacb",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "2d7529578a7e313e9380",
+      "app_offsets": [
+        14079443114459,
+        14079443282353
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "76b0463b5d9424350bd0",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "412a4789b02cad19bacb",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "e99e0f93961d4bd94a4d",
+      "app_offsets": [
+        14081458045865,
+        14081459179892
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "e78ab3ae37144839872c",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "e3c3daf4c54f5bc34c3e",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "d1b63b0429fb908b6b41",
+      "app_offsets": [
+        14169106721103,
+        14169107027328
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "3faa812d21df83b5b7f6",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "e3c3daf4c54f5bc34c3e",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "ceb339a981d1fcdbedd2",
+      "app_offsets": [
+        14171125676328,
+        14171127095460
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "dd2028f9290970d34aa4",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "f261d3d442c8de6223a6",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "0edde90268e831fe0841",
+      "app_offsets": [
+        14084386139628,
+        14084387270168
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "6d9d1165a0450e202b18",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "f261d3d442c8de6223a6",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "83dd01f590a3817fee16",
+      "app_offsets": [
+        14086433735570,
+        14086434027157
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "6f93866aaf5695953be2",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "07d3d4d89d9a4c45ab50",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "69ba1df8e626787bd6ed",
+      "app_offsets": [
+        14089416692522,
+        14089417018694
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "23777c199c9abc18f598",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "07d3d4d89d9a4c45ab50",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "545c8abff134c1e1fc69",
+      "app_offsets": [
+        14091465736842,
+        14091467145965
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "471aef32c21309785e30",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "eb81b29eeb708d26fea9",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "ddf546197e4613dc37c2",
+      "app_offsets": [
+        14094388497370,
+        14094389588677
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "8a696aab25b665732324",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "eb81b29eeb708d26fea9",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "21a9b429d980c08f0eb9",
+      "app_offsets": [
+        14096399019625,
+        14096399317614
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "61ff01574ad8aadae02d",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "a16dc3c3baafdebf733b",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "55e8c31cace4f049493a",
+      "app_offsets": [
+        14099361681435,
+        14099361988010
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "a5a72b18f3cdcc19a6ec",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "a16dc3c3baafdebf733b",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "5aa0c6e902c75b9a7f50",
+      "app_offsets": [
+        14101366797949,
+        14101368103598
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "869098677d175820862f",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "3791968fee79a54bfcf3",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "eabf832088fa86026971",
+      "app_offsets": [
+        14104294676658,
+        14104295761313
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "a1ca0961e6c4eafd4513",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "3791968fee79a54bfcf3",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "2f21134f22ec34409a0d",
+      "app_offsets": [
+        14106337314069,
+        14106337595707
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "587afd396670c9c0431f",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "5e5eaaedee30d405b4bc",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "f117beddeee10dbdc2fb",
+      "app_offsets": [
+        14109275251899,
+        14109275562131
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "8f66cfad766a4b41a519",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "5e5eaaedee30d405b4bc",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "ad0a367e5a5d362ce5b4",
+      "app_offsets": [
+        14111293745387,
+        14111294892108
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "117d71904c6163da5dfa",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "18566378028a72252a11",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "c56dfeffe143b4be7c94",
+      "app_offsets": [
+        14114260065981,
+        14114261288614
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "4eb82f19c9870569727c",
+      "boot": "6b86b273ff34fce19d6b",
+      "pair": "18566378028a72252a11",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "3389a210e718d53e898e",
+      "app_offsets": [
+        14116263258355,
+        14116263773792
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "1f8285a1a79cca747eb5",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "e2433ac3278279ac90b5",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "88d49853436a84d94ae0",
+      "app_offsets": [
+        32336780329,
+        32338627394
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "b6c9c49d48b43051856a",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "e2433ac3278279ac90b5",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "6760a16511807700235a",
+      "app_offsets": [
+        34388345989,
+        34388818665
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "ebb9d77ca95a656df350",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "1130da7c2c0e24761e16",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "8ff2bcec4cfff8d721ca",
+      "app_offsets": [
+        76997914218,
+        76998262622
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "05bb4e57d0386375c86d",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "1130da7c2c0e24761e16",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "748c2df130916ca98ef5",
+      "app_offsets": [
+        79048329680,
+        79049520023
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "ad5ef0a0257215fbce51",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "e59918b06983b821c7f8",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "5aabe02b21657c46bebb",
+      "app_offsets": [
+        81981007402,
+        81983189746
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "e753bf175f0bfe9b5952",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "e59918b06983b821c7f8",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "32ba4294c0dd460500d7",
+      "app_offsets": [
+        84010227633,
+        84010488622
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "29272d57d97ef52c3b7c",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "e6eeb8fd4bf1919c1f84",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "dcbeca5db06d95baeb0f",
+      "app_offsets": [
+        86972093960,
+        86972477240
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "0a1b9c2be482c0fdfa43",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "e6eeb8fd4bf1919c1f84",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "604690c24bce400fb9ea",
+      "app_offsets": [
+        88988452273,
+        88989781908
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "185957143d61667d2902",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "554e8dd43445315dfeda",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "ab719057f20e4e4b0584",
+      "app_offsets": [
+        91956683070,
+        91957707071
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "b798e4e6d3dc38ea14a8",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "554e8dd43445315dfeda",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "60e264e3319295e6b284",
+      "app_offsets": [
+        94008806176,
+        94009335629
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "e817fcc3ee7200602e67",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "db8651adeed2c59ad6e5",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "695e0e5ae208c3f021c7",
+      "app_offsets": [
+        96980244349,
+        96980507203
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "81aee70dd411ff7d8166",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "db8651adeed2c59ad6e5",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "477fd719e0b07e4f4170",
+      "app_offsets": [
+        98995298636,
+        98996850908
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "c62755f800c81549b310",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "8ca2ba69ab0af2bec92e",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "748c94ad3e20b4c7e3a2",
+      "app_offsets": [
+        101952920341,
+        101953999125
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "5ea70723a21baa3e58d6",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "8ca2ba69ab0af2bec92e",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "4df3d1464f57e70c5a4c",
+      "app_offsets": [
+        104012254313,
+        104012857735
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "35a6314ff7c95bf5d6bc",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "87d0074dc7375d49ca51",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "d59b495f3a2faa568e1a",
+      "app_offsets": [
+        106990761007,
+        106992707288
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "edd2ba492eaddc76b08e",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "87d0074dc7375d49ca51",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "a8459f6d06d4e883e553",
+      "app_offsets": [
+        109040936008,
+        109042391388
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "b6c102bbbc32431b5520",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "a2e2981d2b2283f0a91e",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "2d0fd0fb924311b819b6",
+      "app_offsets": [
+        112049747231,
+        112050791690
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "dc4a8f2b1d16c73f6421",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "a2e2981d2b2283f0a91e",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "10149b482b061c5d3e98",
+      "app_offsets": [
+        114105671136,
+        114105958595
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "1faeb2d8472cd5c33e7b",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "1f42d818ad3db25851d5",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "f1dcfe57ff4555eebe06",
+      "app_offsets": [
+        117033332468,
+        117033608876
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "fb4c1a8bc5cdb1b0334d",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "1f42d818ad3db25851d5",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "59ce6f05ae8ece2d6a19",
+      "app_offsets": [
+        119086786930,
+        119087942809
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "de52a1e530e39d10d7f9",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "6bf53528c9801fdc1f13",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "e88a41df56ec7cd5dc09",
+      "app_offsets": [
+        122061487875,
+        122062717852
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "de4e8d3d3bebc08301a4",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "6bf53528c9801fdc1f13",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "8c1e9127066d1fcc2164",
+      "app_offsets": [
+        124108138123,
+        124108367654
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "c94865bd7c138dc645bb",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "c539cfa2416f3e93743c",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "03154cb58c8a53474428",
+      "app_offsets": [
+        37353539428,
+        37353890887
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "7d13f276edc5449e0b59",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "c539cfa2416f3e93743c",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "95f683af2b53b020f58c",
+      "app_offsets": [
+        39369100525,
+        39370315074
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "5d99669d33caf8433f45",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "feab82c0b916e3cb6048",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "7730c38adbbbb3b0bea2",
+      "app_offsets": [
+        127046834736,
+        127047106837
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "5d53b5d38004c35f1b27",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "feab82c0b916e3cb6048",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "64b44d0e9236c25a4219",
+      "app_offsets": [
+        129095808844,
+        129097272750
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "75e76ea0b1c3aa187172",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "66bb78e8a32c00391328",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "203681f69a873308dff9",
+      "app_offsets": [
+        42342611918,
+        42343838810
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "c44cdeb2243148e6c1c2",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "66bb78e8a32c00391328",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "c67e382acb952826b5d0",
+      "app_offsets": [
+        44394545488,
+        44394968962
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "875e28d7960ce10fd2d6",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "673bf336fb633658248b",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "dc500fa73e5ef165fb02",
+      "app_offsets": [
+        47364321764,
+        47364621146
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "865ade92c91a08b1bdd7",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "673bf336fb633658248b",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "e54ac90d276c3bbbab7d",
+      "app_offsets": [
+        49369989172,
+        49371382606
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "4f5a24aa2d60b980aa5f",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "854988b0b0ed57b1e736",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "77f5b822a046b8209892",
+      "app_offsets": [
+        52294764740,
+        52296038750
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "d7634a5841e34ba63950",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "854988b0b0ed57b1e736",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "ae958debf73ea8f5f2b2",
+      "app_offsets": [
+        54302301694,
+        54302828152
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "af41861cc97d3effa722",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "6f8fee850b8fe2c8e3ae",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "1763f0f8d11a03bc2ac0",
+      "app_offsets": [
+        57269016878,
+        57269293016
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "9a4ed7067f5aa7722d45",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "6f8fee850b8fe2c8e3ae",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "1dd9db24e121d89b14f7",
+      "app_offsets": [
+        59268132946,
+        59269706057
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "b3cdcb9fc23a99e69efa",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "1cd006eba4806a46db9b",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "73e183f5a1e08c877ee0",
+      "app_offsets": [
+        62195167071,
+        62196688325
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "3d4e98af92ef033348c7",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "1cd006eba4806a46db9b",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "94ba3a2f81585985be63",
+      "app_offsets": [
+        64208521549,
+        64208826932
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "f2cb10014b86f5380c3a",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "c85e1ec9df20c29f4ff3",
+      "position": 1,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "c472c710b425914d6de7",
+      "app_offsets": [
+        67125337395,
+        67125616950
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "fac4ec2f569fc65a22d4",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "c85e1ec9df20c29f4ff3",
+      "position": 2,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "f5d3c7398660c3d4c853",
+      "app_offsets": [
+        69132667512,
+        69133691934
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "04bdcc927ce3e63e37c9",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "dafd67c1d9e09c0fe4f4",
+      "position": 1,
+      "fact": 0,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "b5c362ac5c2bfb4ac7e9",
+      "app_offsets": [
+        72042170270,
+        72043172319
+      ],
+      "next_send_offset": null
+    },
+    {
+      "id": "05d0d2cb0f184c693860",
+      "boot": "d4735e3a265e16eee03f",
+      "pair": "dafd67c1d9e09c0fe4f4",
+      "position": 2,
+      "fact": 1,
+      "controls": {
+        "target_component": "org.capbind.bcast.receiver/org.capbind.bcast.Lab$Target",
+        "required_permission": "android.permission.READ_CONTACTS"
+      },
+      "terminal": [
+        {
+          "result": "returned"
+        }
+      ],
+      "receipt": [
+        {
+          "final_action": "same",
+          "final_component": "org.capbind.creator/.TargetReceiver",
+          "raw_flags": 0
+        }
+      ],
+      "internal_id": "ba374fa16001a61a7a3f",
+      "app_offsets": [
+        74032616062,
+        74033186112
+      ],
+      "next_send_offset": null
+    }
+  ]
+}

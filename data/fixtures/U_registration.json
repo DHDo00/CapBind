@@ -1,0 +1,27 @@
+{
+  "unit": "U01",
+  "method": "M4",
+  "task": {
+    "fact": "creator-retained FILL_IN_ACTION bit",
+    "stage": "Invoke / effective merge point",
+    "decision": "d:fillInMerge",
+    "boundary_selector": "action_update"
+  },
+  "contract": [
+    "SEND",
+    "PRE",
+    "POST",
+    "HANDOFF"
+  ],
+  "correspondence": {
+    "status": "FILE_SCOPE_LINKED",
+    "source_hashes": {
+      "S01": "3f5273c85c4967e8e200c4a0b55b93d5cc18e904415c0518cb26668ce5978ece",
+      "S02": "0cb51388b9b466408aba504dd3a8e20b0cd3b0ec7b3cd7378663d73d43c58f60",
+      "S03": "da80ce1f41e49bb2475ccba969a85c33e58acf675c8e308267b12e36d5749f0d",
+      "S04": "6255187273f1272c9943a6c0c40e1614f8b01a3ff543d7a13a34bcb7efee83f9"
+    },
+    "grade": "LOCAL_FILE_BUILD_JAR_AND_TWO_BOOT_HASH_CHAIN_FULL_REVISION_UNKNOWN",
+    "artifact_sha256": "3433f31e1da8697334f1f461c329c70776f7c09faf1f8a6ace31b1f433fe37ee"
+  }
+}

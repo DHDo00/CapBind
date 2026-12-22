@@ -1,0 +1,6 @@
+# Hashes include exact line endings, including the archived CRLF timing table.
+* -text
+data/snapshots/* linguist-vendored
+data/cohorts/*.json linguist-generated
+data/readset/*.json linguist-generated
+data/fixtures/*.json linguist-generated

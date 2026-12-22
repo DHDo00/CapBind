@@ -1,0 +1,25 @@
+{
+  "contract": {
+    "copy_from": "U01"
+  },
+  "correspondence": {
+    "copy_from": "U01"
+  },
+  "executions": {
+    "copy_from": "U01"
+  },
+  "method": "M4",
+  "runs": {
+    "copy_from": "U01"
+  },
+  "sources": {
+    "copy_from": "U01"
+  },
+  "task": {
+    "boundary_selector": "action_update",
+    "decision": "d:fillInMerge",
+    "fact": "creator retained FILL_IN_ACTION bit at Intent.fillIn",
+    "stage": "Invoke / effective merge point"
+  },
+  "unit": "U01"
+}

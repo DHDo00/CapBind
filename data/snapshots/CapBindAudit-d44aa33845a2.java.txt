@@ -1,0 +1,470 @@
+// CapBind instrumented source for offline analysis. The project added observation code.
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.server.capbind;
+
+import android.app.ActivityManager;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.os.SystemClock;
+import android.os.SystemProperties;
+import android.os.UserHandle;
+import android.util.Slog;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
+
+/**
+ * Audit-only helper for PendingIntent capability binding measurements.
+ */
+public final class CapBindAudit {
+    private static final String TAG = "CapBindAudit";
+    private static final String EVENT_PREFIX = "CAPBIND_EVT";
+    private static final String PROPERTY_AUDIT = "persist.sys.capbind.audit";
+    private static final String PROPERTY_EXPERIMENT = "persist.sys.capbind.experiment";
+    private static final String PROPERTY_BOOT = "persist.sys.capbind.boot";
+    private static final String PROPERTY_SESSION = "persist.sys.capbind.session";
+    private static final int SCHEMA_VERSION = 1;
+    private static final int MAX_FIELD_CHARS = 160;
+    private static final AtomicLong sExecId = new AtomicLong();
+    private static final String DC02_SESSION_ID = "sid_" + digest24(
+            "boot|" + SystemClock.elapsedRealtimeNanos() + "|"
+                    + System.identityHashCode(CapBindAudit.class));
+
+    private CapBindAudit() {
+    }
+
+    public static void recordCreate(Object record, int keyHash, int apiType, int creatorUid,
+            String creatorPackage, int requestCode, int pendingIntentFlags, Intent baseIntent) {
+        if (!isEnabled()) {
+            return;
+        }
+        try {
+            final String recordRef = recordId(record, keyHash, creatorUid, requestCode, apiType);
+            logInfo(new StringBuilder(256)
+                    .append(EVENT_PREFIX)
+                    .append(" schema=").append(SCHEMA_VERSION)
+                    .append(creationCorrelationFields(recordRef))
+                    .append(" stage=create")
+                    .append(" record_id=").append(recordRef)
+                    .append(" api_type=").append(apiTypeName(apiType))
+                    .append(" creator_uid=").append(creatorUid)
+                    .append(" creator_package=").append(clean(creatorPackage))
+                    .append(" creator_user_id=").append(UserHandle.getUserId(creatorUid))
+                    .append(" request_code=").append(requestCode)
+                    .append(" pending_intent_flags=0x")
+                    .append(Integer.toHexString(pendingIntentFlags))
+                    .append(" immutable=").append(hasFlag(pendingIntentFlags,
+                            PendingIntent.FLAG_IMMUTABLE))
+                    .append(" mutable=").append(hasFlag(pendingIntentFlags,
+                            PendingIntent.FLAG_MUTABLE))
+                    .append(" one_shot=").append(hasFlag(pendingIntentFlags,
+                            PendingIntent.FLAG_ONE_SHOT))
+                    .append(intentFields("base", baseIntent))
+                    .toString());
+        } catch (Throwable t) {
+            logAuditError("create");
+        }
+    }
+
+    public static long beginSend(Object record, int keyHash, int apiType, int creatorUid,
+            String creatorPackage, int requestCode, int pendingIntentFlags, int presenterUid,
+            int presenterPid, boolean hasFillIn, Intent fillInIntent, int flagsMask,
+            int flagsValues) {
+        if (!isEnabled()) {
+            return 0;
+        }
+        try {
+            final long execId = sExecId.incrementAndGet();
+            final String recordRef = recordId(record, keyHash, creatorUid, requestCode, apiType);
+            logInfo(new StringBuilder(256)
+                    .append(EVENT_PREFIX)
+                    .append(" schema=").append(SCHEMA_VERSION)
+                    .append(correlationFields(execId, recordRef))
+                    .append(" stage=send")
+                    .append(" exec_id=").append(execId)
+                    .append(" record_id=").append(recordRef)
+                    .append(" api_type=").append(apiTypeName(apiType))
+                    .append(" creator_uid=").append(creatorUid)
+                    .append(" creator_package=").append(clean(creatorPackage))
+                    .append(" presenter_uid=").append(presenterUid)
+                    .append(" presenter_pid=").append(presenterPid)
+                    .append(" presenter_observation=binder_direct_before_clear")
+                    .append(" pending_intent_flags=0x")
+                    .append(Integer.toHexString(pendingIntentFlags))
+                    .append(" has_fill_in=").append(hasFillIn)
+                    .append(" fill_in_flags=0x")
+                    .append(Integer.toHexString(fillInFlags(flagsMask)))
+                    .append(" pending_intent_fill_in_flags=0x")
+                    .append(Integer.toHexString(fillInFlags(pendingIntentFlags)))
+                    .append(" flags_mask=0x").append(Integer.toHexString(flagsMask))
+                    .append(" flags_values=0x").append(Integer.toHexString(flagsValues))
+                    .append(intentFields("fill_in", fillInIntent))
+                    .toString());
+            return execId;
+        } catch (Throwable t) {
+            logAuditError("send");
+            return 0;
+        }
+    }
+
+    /**
+     * Records bounded fillInMerge inputs immediately before the stock branch.
+     * This method is observation-only and intentionally has no Intent mutation.
+     */
+    public static void recordFillInPreDecision(long execId, Object record, int keyHash, int apiType,
+            int creatorUid, String creatorPackage, int requestCode, int pendingIntentFlags,
+            boolean immutable, boolean hasFillInIntent, String baseAction, String fillInAction) {
+        if (execId == 0 || !isEnabled()) {
+            return;
+        }
+        try {
+            final String recordRef = recordId(record, keyHash, creatorUid, requestCode, apiType);
+            logInfo(new StringBuilder(420)
+                    .append("CAPBIND_FILLIN_PRE_V1")
+                    .append(" schema_version=").append(SCHEMA_VERSION)
+                    .append(correlationFields(execId, recordRef))
+                    .append(" record_id=").append(recordRef)
+                    .append(" api_type=").append(apiTypeName(apiType))
+                    .append(" creator_uid=").append(creatorUid)
+                    .append(" creator_package=").append(clean(creatorPackage))
+                    .append(" request_code=").append(requestCode)
+                    .append(" immutable=").append(immutable)
+                    .append(" has_fill_in_intent=").append(hasFillInIntent)
+                    .append(" retained_fill_in_flags=0x")
+                    .append(Integer.toHexString(fillInFlags(pendingIntentFlags)))
+                    .append(" base_action_present=").append(baseAction != null)
+                    .append(" base_action_digest=").append(actionDigest(baseAction))
+                    .append(" fill_in_action_present=").append(fillInAction != null)
+                    .append(" fill_in_action_digest=").append(actionDigest(fillInAction))
+                    .toString());
+        } catch (Throwable t) {
+            logAuditError("fillin_pre");
+        }
+    }
+
+    /**
+     * Records the sole decision-local fillInMerge result immediately after the operation or
+     * explicit skip marker. The caller supplies only values already present in local state.
+     */
+    public static void recordFillInDecision(long execId, Object record, int keyHash, int apiType,
+            int creatorUid, String creatorPackage, int requestCode, int pendingIntentFlags,
+            boolean immutable, boolean hasFillInIntent, String mergeBranch,
+            boolean mergeExecuted, boolean changesAvailable, int changes, String baseAction,
+            String fillInAction, String postAction) {
+        if (execId == 0 || !isEnabled()) {
+            return;
+        }
+        try {
+            final String recordRef = recordId(record, keyHash, creatorUid, requestCode, apiType);
+            final boolean postEqualsBase = sameAction(baseAction, postAction);
+            final boolean postEqualsFill = sameAction(fillInAction, postAction);
+            final String skipReason = "IMMUTABLE_SKIP".equals(mergeBranch)
+                    ? "immutable" : ("NO_FILL_SKIP".equals(mergeBranch) ? "no_fill" : "-");
+            final StringBuilder event = new StringBuilder(520)
+                    .append("CAPBIND_FILLIN_DECISION_V1")
+                    .append(" schema_version=").append(SCHEMA_VERSION)
+                    .append(correlationFields(execId, recordRef))
+                    .append(" record_id=").append(recordRef)
+                    .append(" api_type=").append(apiTypeName(apiType))
+                    .append(" creator_uid=").append(creatorUid)
+                    .append(" creator_package=").append(clean(creatorPackage))
+                    .append(" request_code=").append(requestCode)
+                    .append(" immutable=").append(immutable)
+                    .append(" has_fill_in_intent=").append(hasFillInIntent)
+                    .append(" retained_fill_in_flags=0x")
+                    .append(Integer.toHexString(fillInFlags(pendingIntentFlags)))
+                    .append(" merge_branch=").append(clean(mergeBranch))
+                    .append(" merge_executed=").append(mergeExecuted)
+                    .append(" changes_available=").append(changesAvailable)
+                    .append(" changes=");
+            if (changesAvailable) {
+                event.append(changes)
+                        .append(" changes_hex=0x").append(Integer.toHexString(changes));
+            } else {
+                event.append("-").append(" changes_hex=-");
+            }
+            event.append(" skip_reason=").append(skipReason)
+                    .append(" base_action_present=").append(baseAction != null)
+                    .append(" base_action_digest=").append(actionDigest(baseAction))
+                    .append(" fill_in_action_present=").append(fillInAction != null)
+                    .append(" fill_in_action_digest=").append(actionDigest(fillInAction))
+                    .append(" post_merge_action_present=").append(postAction != null)
+                    .append(" post_merge_action_digest=").append(actionDigest(postAction))
+                    .append(" post_equals_base=").append(postEqualsBase)
+                    .append(" post_equals_fill=").append(postEqualsFill)
+                    .append(" action_changed_from_base=").append(!postEqualsBase)
+                    .append(" decision_point=")
+                    .append(mergeExecuted ? "after_fill_in_return" : "explicit_skip_marker");
+            logInfo(event.toString());
+        } catch (Throwable t) {
+            logAuditError("fillin_decision");
+        }
+    }
+
+    public static void recordHandoff(long execId, Object record, int keyHash, int apiType,
+            int creatorUid, String creatorPackage, int requestCode, int pendingIntentFlags,
+            String dispatchKind, Intent finalIntent, String resolvedType) {
+        if (execId == 0 || !isEnabled()) {
+            return;
+        }
+        try {
+            final String recordRef = recordId(record, keyHash, creatorUid, requestCode, apiType);
+            logInfo(new StringBuilder(256)
+                    .append(EVENT_PREFIX)
+                    .append(" schema=").append(SCHEMA_VERSION)
+                    .append(correlationFields(execId, recordRef))
+                    .append(" stage=handoff")
+                    .append(" exec_id=").append(execId)
+                    .append(" record_id=").append(recordRef)
+                    .append(" api_type=").append(apiTypeName(apiType))
+                    .append(" creator_uid=").append(creatorUid)
+                    .append(" creator_package=").append(clean(creatorPackage))
+                    .append(" dispatch_kind=").append(clean(dispatchKind))
+                    .append(intentFields("final", finalIntent))
+                    .append(" resolved_type_present=").append(resolvedType != null)
+                    .append(" result_code_or_status=-")
+                    .toString());
+        } catch (Throwable t) {
+            logAuditError("handoff");
+        }
+    }
+
+    public static void recordDc02Decision(long sequence, Object record, int keyHash, int apiType,
+            int creatorUid, int requestCode, int directPresenterUid, long changeId,
+            int requestedCreatorBalMode, boolean compatPredicate, Intent targetIntent) {
+        if (sequence == 0 || !isEnabled()) {
+            return;
+        }
+        try {
+            final String tokenIdDigest = "tok_" + digest24(DC02_SESSION_ID + "|token|"
+                    + recordId(record, keyHash, creatorUid, requestCode, apiType));
+            final String trialIdDigest = "trial_" + digest24(DC02_SESSION_ID + "|trial|"
+                    + sequence);
+            final ComponentName target = targetIntent == null ? null : targetIntent.getComponent();
+            final String targetDigest = "tgt_" + digest24(DC02_SESSION_ID + "|target|"
+                    + (target == null ? "-" : target.flattenToShortString()));
+            logInfo(new StringBuilder(320)
+                    .append("CAPBIND_DC02_EVT")
+                    .append(" schema_version=").append(SCHEMA_VERSION)
+                    .append(" session_id=").append(DC02_SESSION_ID)
+                    .append(" trial_id_digest=").append(trialIdDigest)
+                    .append(" token_id_digest=").append(tokenIdDigest)
+                    .append(" creator_uid=").append(creatorUid)
+                    .append(" direct_presenter_uid=").append(directPresenterUid)
+                    .append(" change_id=").append(changeId)
+                    .append(" requested_creator_bal_mode=").append(requestedCreatorBalMode)
+                    .append(" compat_predicate=").append(compatPredicate)
+                    .append(" selected_branch=").append(compatPredicate
+                            ? "throw_illegal_argument" : "reset_continue")
+                    .append(" target_digest=").append(targetDigest)
+                    .append(" monotonic_sequence=").append(sequence)
+                    .toString());
+        } catch (Throwable t) {
+            logAuditError("dc02");
+        }
+    }
+
+    private static void logInfo(String msg) {
+        try {
+            Slog.i(TAG, msg);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void logAuditError(String stage) {
+        try {
+            Slog.w(TAG, EVENT_PREFIX + " schema=" + SCHEMA_VERSION + " stage=" + stage
+                    + " audit_error=1");
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean isEnabled() {
+        try {
+            return SystemProperties.getBoolean(PROPERTY_AUDIT, false);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static String recordId(Object record, int keyHash, int creatorUid, int requestCode,
+            int apiType) {
+        return "r" + Integer.toHexString(System.identityHashCode(record))
+                + "-k" + Integer.toHexString(keyHash)
+                + "-u" + creatorUid
+                + "-q" + requestCode
+                + "-t" + apiType;
+    }
+
+    private static String correlationFields(long execId, String recordRef) {
+        final String session = sessionId();
+        return " experiment_id=" + experimentId()
+                + " boot_id=" + bootId()
+                + " session_id=" + session
+                + " token_ref=tok_" + digest24(session + "|token|" + recordRef)
+                + " send_ref=" + execId
+                + " trial_ref=trial_" + digest24(session + "|trial|" + execId);
+    }
+
+    private static String creationCorrelationFields(String recordRef) {
+        final String session = sessionId();
+        return " experiment_id=" + experimentId()
+                + " boot_id=" + bootId()
+                + " session_id=" + session
+                + " token_ref=tok_" + digest24(session + "|token|" + recordRef)
+                + " send_ref=-"
+                + " trial_ref=-";
+    }
+
+    private static String experimentId() {
+        return propertyValue(PROPERTY_EXPERIMENT, "experiment_unset");
+    }
+
+    private static String bootId() {
+        return propertyValue(PROPERTY_BOOT, "boot_unset");
+    }
+
+    private static String sessionId() {
+        return propertyValue(PROPERTY_SESSION, DC02_SESSION_ID);
+    }
+
+    private static String propertyValue(String property, String fallback) {
+        try {
+            final String value = SystemProperties.get(property);
+            return value == null || value.isEmpty() ? fallback : clean(value);
+        } catch (Throwable t) {
+            return fallback;
+        }
+    }
+
+    private static String actionDigest(String action) {
+        return action == null ? "-" : "act_" + digest24(action);
+    }
+
+    private static boolean sameAction(String first, String second) {
+        return first == null ? second == null : first.equals(second);
+    }
+
+    private static String digest24(String value) {
+        try {
+            final byte[] digest = MessageDigest.getInstance("SHA-256")
+                    .digest(value.getBytes(StandardCharsets.UTF_8));
+            final StringBuilder result = new StringBuilder(24);
+            for (int i = 0; i < 12; i++) {
+                final int b = digest[i] & 0xff;
+                if (b < 0x10) {
+                    result.append('0');
+                }
+                result.append(Integer.toHexString(b));
+            }
+            return result.toString();
+        } catch (Throwable t) {
+            return "000000000000000000000000";
+        }
+    }
+
+    private static String intentFields(String prefix, Intent intent) {
+        final StringBuilder sb = new StringBuilder(128);
+        sb.append(' ').append(prefix).append("_action=");
+        if (intent == null) {
+            sb.append("-")
+                    .append(' ').append(prefix).append("_package=-")
+                    .append(' ').append(prefix).append("_component=-")
+                    .append(' ').append(prefix).append("_has_data=false")
+                    .append(' ').append(prefix).append("_category_count=0");
+            return sb.toString();
+        }
+        sb.append(clean(intent.getAction()))
+                .append(' ').append(prefix).append("_package=")
+                .append(clean(intent.getPackage()))
+                .append(' ').append(prefix).append("_component=")
+                .append(componentName(intent.getComponent()))
+                .append(' ').append(prefix).append("_has_data=")
+                .append(intent.getData() != null)
+                .append(' ').append(prefix).append("_category_count=")
+                .append(categoryCount(intent));
+        return sb.toString();
+    }
+
+    private static int categoryCount(Intent intent) {
+        final Set<String> categories = intent.getCategories();
+        return categories == null ? 0 : categories.size();
+    }
+
+    private static String componentName(ComponentName componentName) {
+        if (componentName == null) {
+            return "-";
+        }
+        return clean(componentName.flattenToShortString());
+    }
+
+    private static int fillInFlags(int flags) {
+        return flags & (Intent.FILL_IN_ACTION
+                | Intent.FILL_IN_DATA
+                | Intent.FILL_IN_CATEGORIES
+                | Intent.FILL_IN_COMPONENT
+                | Intent.FILL_IN_PACKAGE
+                | Intent.FILL_IN_SOURCE_BOUNDS
+                | Intent.FILL_IN_SELECTOR
+                | Intent.FILL_IN_CLIP_DATA
+                | Intent.FILL_IN_IDENTIFIER);
+    }
+
+    private static boolean hasFlag(int flags, int flag) {
+        return (flags & flag) != 0;
+    }
+
+    private static String apiTypeName(int apiType) {
+        switch (apiType) {
+            case ActivityManager.INTENT_SENDER_BROADCAST:
+                return "broadcast";
+            case ActivityManager.INTENT_SENDER_ACTIVITY:
+                return "activity";
+            case ActivityManager.INTENT_SENDER_ACTIVITY_RESULT:
+                return "activity_result";
+            case ActivityManager.INTENT_SENDER_SERVICE:
+                return "service";
+            case ActivityManager.INTENT_SENDER_FOREGROUND_SERVICE:
+                return "foreground_service";
+            default:
+                return "unknown_" + apiType;
+        }
+    }
+
+    private static String clean(String value) {
+        if (value == null || value.isEmpty()) {
+            return "-";
+        }
+        final int length = Math.min(value.length(), MAX_FIELD_CHARS);
+        final StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            final char c = value.charAt(i);
+            if (c == '\n' || c == '\r' || c == '\t' || c == ' ' || c == '=') {
+                sb.append('_');
+            } else if (Character.isISOControl(c)) {
+                sb.append('_');
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+}

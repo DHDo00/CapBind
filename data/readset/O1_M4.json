@@ -1,0 +1,25 @@
+{
+  "contract": {
+    "copy_from": "U02"
+  },
+  "correspondence": {
+    "copy_from": "U02"
+  },
+  "executions": {
+    "copy_from": "U02"
+  },
+  "method": "M4",
+  "runs": {
+    "copy_from": "U02"
+  },
+  "sources": {
+    "copy_from": "U02"
+  },
+  "task": {
+    "boundary_selector": "immutability_guard",
+    "decision": "d:flagCompose immutable bypass",
+    "fact": "submitted FLAG_RECEIVER_FOREGROUND bit at immutability gate",
+    "stage": "sendInner immutable flag gate"
+  },
+  "unit": "U02"
+}

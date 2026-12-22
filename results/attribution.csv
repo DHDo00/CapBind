@@ -1,0 +1,11 @@
+wave_index,platform_overlap_status,actual_sends,receipts,complete_chains,platform_events,scorable_events,misattributions
+1,ESTABLISHED,2,2,2,14,14,0
+2,ESTABLISHED,2,2,2,14,14,0
+3,ESTABLISHED,2,2,2,14,14,0
+4,ESTABLISHED,2,2,2,14,14,0
+5,ESTABLISHED,2,2,2,14,14,0
+6,NO_OVERLAP,2,2,2,14,14,0
+7,ESTABLISHED,2,2,2,14,14,0
+8,ESTABLISHED,2,2,2,14,14,0
+9,ESTABLISHED,2,2,2,14,14,0
+10,ESTABLISHED,2,2,2,14,14,0

@@ -1,0 +1,21 @@
+case,verifier,outcome,reason,differential,external_changed,local_changed
+B_full,capbind,B,FILE_HASH_BOUND_NAMED_DECISION_ONLY; assisted source proof + recomputed runtime/pairs; independent review pending,4,0,4
+B_full,baseline,B,changes bit follows fact bit on all differential pairs,4,0,
+O_full,capbind,O,FILE_HASH_BOUND_NAMED_DECISION_ONLY; assisted source proof + recomputed runtime/pairs; independent review pending,4,0,0
+O_full,baseline,O,fact visible at guard but local flags/immutable unchanged on all differential pairs,4,0,
+U_full,capbind,U,source/runtime/pair conjunction incomplete; see integration_gates,4,0,0
+U_full,baseline,U,fact evaluated (value probe) but local outcome unchanged under fixed runtime condition; B/O criteria unmet,4,0,
+B_miss_arrival,capbind,U,source/runtime/pair conjunction incomplete; see integration_gates,4,0,0
+B_miss_arrival,baseline,U,abstain; evidence incomplete: changes_probe_missing; local_decision_probe_missing(PRE/POST),4,0,
+B_miss_corresp,capbind,U,source/runtime/pair conjunction incomplete; see integration_gates,4,0,4
+B_miss_corresp,baseline,U,abstain; evidence incomplete: source_artifact_correspondence_mismatch,4,0,
+O_miss_arrival,capbind,U,source/runtime/pair conjunction incomplete; see integration_gates,4,0,0
+O_miss_arrival,baseline,U,abstain; evidence incomplete: gate_probe_missing(FLAG_GATE_PRE/FLAG_SKIP_POST),4,0,
+O_miss_corresp,capbind,U,source/runtime/pair conjunction incomplete; see integration_gates,4,0,0
+O_miss_corresp,baseline,U,abstain; evidence incomplete: source_artifact_correspondence_mismatch,4,0,
+B_schema_reject,capbind,INVALID_INPUT,schema_key_set,,,
+B_schema_reject,baseline,INVALID_INPUT,missing key runs,,,
+O_schema_reject,capbind,INVALID_INPUT,schema_key_set,,,
+O_schema_reject,baseline,INVALID_INPUT,missing key sources,,,
+U_schema_reject,capbind,INVALID_INPUT,schema_key_set,,,
+U_schema_reject,baseline,INVALID_INPUT,missing key executions,,,

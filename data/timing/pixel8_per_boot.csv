@@ -1,0 +1,17 @@
+workload,boot,order,delta_mean_us,delta_rel_pct
+send,1,disabled>enabled,620.0,25.8
+send,2,enabled>disabled,1060.8,50.68
+send,3,disabled>enabled,636.1,26.48
+send,4,enabled>disabled,970.8,43.07
+send,5,enabled>disabled,1005.4,44.72
+send,6,disabled>enabled,666.7,28.54
+send,7,enabled>disabled,1089.7,51.95
+send,8,disabled>enabled,684.4,27.92
+fillInMerge,1,disabled>enabled,1455.1,61.38
+fillInMerge,2,enabled>disabled,1796.8,79.89
+fillInMerge,3,disabled>enabled,1430.2,57.17
+fillInMerge,4,enabled>disabled,1754.7,79.03
+fillInMerge,5,enabled>disabled,1482.1,66.39
+fillInMerge,6,disabled>enabled,1717.1,68.39
+fillInMerge,7,enabled>disabled,1673.9,73.6
+fillInMerge,8,disabled>enabled,1511.7,62.47
